@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akul Jalota</title>
+<meta name="description" content="Akul Jalota — finance, strategy and business analysis. Financial due diligence at EY, research on investor sentiment, BBA at VIPS (GGSIPU) and Masters' Union.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work-grade, confident: a research terminal a deal team would actually use
+   IDEA   Akul's career set up as a market terminal: ticker tape, quote header, track-record chart, positions book, research desk, trade ticket
+   PICTURE the track-record chart: every role and course plotted to true dates on one time axis
+   COLOUR white ground, near-black ink, market green leads; blue (marketing) and amber (HR) only as sector keys; night is green-black
+   TYPE   IBM Plex Sans for words, IBM Plex Mono for every figure and date
+   LAYOUT laptop: quote header left, track-record chart right, KPI strip under; phone: header, chart, KPIs stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f0d);--panel:light-dark(#f5f7f6,#111916);--ink:light-dark(#0d1210,#e4ece8);--soft:light-dark(#56615c,#93a29b);--rule:light-dark(#dde3e0,#22302a);--up:light-dark(#08794b,#34d58b);--upbg:light-dark(#e3f4ec,#0f2a1e);--mkt:light-dark(#2453d6,#7a9cff);--hr:light-dark(#b25a00,#f0a24a);--down:light-dark(#c22f3b,#ff6b74)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.num{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0 0 .8em}
+.soft{color:var(--soft)}
+.lab{font-size:13px;color:var(--soft);font-weight:500}
+.tape{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font:500 13px/1 "IBM Plex Mono",monospace}
+.tape .run{display:inline-block;padding:10px 0;animation:tape 60s linear infinite}
+.tape span{margin:0 22px}
+.tape b{color:light-dark(#5ff0a8,#0a7d4f);font-weight:600}
+.tape:hover .run{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo .sym{font:600 14px/1 "IBM Plex Mono",monospace;background:var(--up);color:var(--bg);padding:7px 8px;border-radius:4px}
+.logo .nm{font-weight:600;font-size:15px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:var(--soft);padding:0 12px;min-height:58px;display:flex;align-items:center;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--up)}
+.jump{flex:none;position:relative}
+.jump input{width:210px;font:14px/1 "IBM Plex Mono",monospace;padding:10px 12px 10px 30px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)}
+.jump::before{content:"›";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--up);font:600 18px/1 "IBM Plex Mono",monospace}
+:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+section{padding:48px 0;border-bottom:1px solid var(--rule)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-bottom:22px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:stretch}
+.quote h1{font-size:clamp(40px,5vw,56px);font-weight:700}
+.qline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 18px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--up);background:var(--upbg);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--up);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.role{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:hover{background:var(--up);border-color:var(--up);color:var(--bg)}
+.chart .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gantt{display:grid;gap:10px}
+.gr{display:grid;grid-template-columns:172px minmax(0,1fr);align-items:center;gap:12px}
+.gl{font-size:14px;font-weight:600;line-height:1.2}
+.gl small{display:block;font:400 12px/1.3 "IBM Plex Mono",monospace;color:var(--soft);margin-top:2px}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/40 - 1px),color-mix(in srgb,var(--rule) 55%,transparent) calc(100%/40 - 1px) calc(100%/40));border-radius:4px}
+.bar{position:absolute;top:5px;bottom:5px;border-radius:3px;background:var(--c)}
+.bar.live{background:linear-gradient(90deg,var(--c) 85%,color-mix(in srgb,var(--c) 25%,transparent))}
+.dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--c);transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--panel)}
+.axis{position:relative;height:22px;margin-left:184px;font:12px/1 "IBM Plex Mono",monospace;color:var(--soft)}
+.axis span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.axis span::before{content:"";position:absolute;left:50%;top:-8px;height:6px;border-left:1px solid var(--soft)}
+.today{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--up)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:28px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.kpi{padding:16px 18px;background:var(--bg)}
+.kpi b{display:block;font:600 clamp(26px,3vw,34px)/1.05 "IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap}
+.kpi b em{font-style:normal;color:var(--up)}
+.kpi span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:6px}
+.book{display:grid;gap:16px}
+.pos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:10px;padding:20px 22px}
+.ptop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mono{flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font:600 15px/1 "IBM Plex Mono",monospace}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:3px 9px;margin-top:8px;white-space:nowrap}
+.pmeta{font:13px/1.5 "IBM Plex Mono",monospace;color:var(--soft);margin-top:6px}
+.out{margin-top:12px;font-size:14px;background:var(--panel);border-radius:6px;padding:10px 12px}
+.out b{display:block;font-size:12px;color:var(--soft);font-weight:600;margin-bottom:2px}
+.pos ul{margin:0;padding-left:18px}
+.pos li{margin-bottom:6px}
+.research{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rp h3{margin:4px 0 6px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.rmeta span{font:12px/1 "IBM Plex Mono",monospace;border:1px solid var(--rule);border-radius:4px;padding:6px 8px;white-space:nowrap;background:var(--bg)}
+.scale{display:grid;gap:12px;margin:6px 0 18px}
+.srow{display:grid;grid-template-columns:120px minmax(0,1fr) 42px;align-items:center;gap:10px;font-size:14px}
+.sbar{position:relative;height:10px;background:var(--bg);border:1px solid var(--rule);border-radius:999px}
+.sbar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--up)}
+.srow .num{text-align:right;font-size:14px}
+.sax{display:grid;grid-template-columns:120px minmax(0,1fr) 42px;gap:10px;font:12px/1 "IBM Plex Mono",monospace;color:var(--soft)}
+.sax div{display:flex;justify-content:space-between}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.stat b{font:600 30px/1 "IBM Plex Mono",monospace;display:block;margin-bottom:6px}
+.stat span{font-size:13px;color:var(--soft);line-height:1.35;display:block}
+.waf{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:6px 0 10px}
+.waf i{aspect-ratio:1;border-radius:2px;background:var(--rule)}
+.waf i.on{background:var(--up)}
+.insight{font-size:14px;border-left:3px solid var(--up);padding-left:12px;margin-top:16px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.edu .panel h3{margin:6px 0 4px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.chips li{font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:7px 10px;background:var(--bg)}
+.chips li.k{border-color:color-mix(in srgb,var(--up) 50%,transparent);color:var(--up);font-weight:600}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:16px}
+.tile{position:relative;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel);padding:16px;display:flex;flex-direction:column}
+.tile h3{font-size:17px}
+.tile p{font-size:14px;color:var(--soft);margin:4px 0 0}
+.tile.media{padding:0}
+.tile.media video,.tile.media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tile.media .cap{position:relative;margin-top:auto;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
+.tile.media .cap p{color:#e6e6e6}
+.t-ride{grid-row:span 2}
+.t-gym{grid-row:span 2}
+.t-wide{grid-column:span 2;aspect-ratio:16/9}
+.t-read{grid-column:span 2}
+.t-com{grid-column:span 3}
+.vctl{position:absolute;top:12px;right:12px;z-index:2;display:flex;gap:6px}
+.vbtn{min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font:600 13px/1 "IBM Plex Sans",sans-serif;cursor:pointer}
+.spines{display:flex;gap:10px;align-items:flex-end;margin:14px 0 4px;flex-wrap:wrap}
+.sp{flex:1 1 150px;border-radius:4px;padding:12px 14px;background:var(--bg);border:1px solid var(--rule);border-top:5px solid var(--c)}
+.sp b{display:block;font-size:15px;line-height:1.25}
+.sp span{font-size:13px;color:var(--soft)}
+.ico{width:40px;height:40px;margin-bottom:auto;color:var(--ink)}
+.ico .a{stroke:var(--up)}
+.big{display:block;font:600 26px/1 "IBM Plex Mono",monospace;color:var(--up);margin-bottom:12px}
+.ticket{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.cd{display:grid;gap:12px;margin-top:20px}
+.cd div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.cd a{font-weight:600;overflow-wrap:anywhere}
+form{display:grid;gap:14px}
+.fhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:11px 12px}
+textarea{min-height:120px;resize:vertical}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;font-weight:500;font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:9px 12px;cursor:pointer;background:var(--bg);min-height:40px;display:flex;align-items:center;gap:6px}
+.seg input{width:auto;margin:0;accent-color:var(--up)}
+.seg label:has(input:checked){border-color:var(--up);color:var(--up)}
+.note{font-size:13px;color:var(--soft);min-height:1.3em;margin:0}
+footer{padding:24px 0 40px;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+@media(max-width:1000px){.jump{display:none}}
+@media(max-width:900px){.hero,.ticket{grid-template-columns:minmax(0,1fr)}.pos{grid-template-columns:minmax(0,1fr);gap:12px}.research{grid-template-columns:minmax(0,1fr)}.edu,.skills{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-read,.t-com,.t-cap,.t-wide{grid-column:span 2}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}}
+@media(max-width:600px){body{font-size:15.5px}.gr{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}.r2{grid-template-columns:minmax(0,1fr)}.srow,.sax{grid-template-columns:96px minmax(0,1fr) 36px}.waf{grid-template-columns:repeat(10,minmax(0,1fr))}.bento{grid-auto-rows:minmax(130px,auto)}.t-ride,.t-gym{grid-row:span 2}
+.t-wide{grid-column:span 2;aspect-ratio:16/9}.duo{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tape .run{animation:none}.pill::before{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#overview"><span class="nm">Akul Jalota</span></a>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#positions">Positions</a><a href="#research">Research</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#afterhours">After hours</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="jump"><input id="jump" list="jumps" placeholder="Jump to… (try EY)" aria-label="Jump to a section" autocomplete="off"><datalist id="jumps"></datalist></div>
+</div></header>
+
+<main class="wrap">
+  <section id="overview">
+    <div class="hero">
+      <div class="quote">
+        <p class="lab">Finance · Strategy · Business analysis</p>
+        <h1>Akul Jalota</h1>
+        <div class="qline"><span class="pill">Open to roles</span><span class="lab num">Delhi · Gurgaon</span></div>
+        <p class="role">I take a company&rsquo;s numbers apart, benchmark them against its peers, and turn them into something a deal team can use.</p>
+        <p class="soft">I&rsquo;m skilled in financial and data analysis, research and Excel, with internships at EY, Max Healthcare and Kochiva across finance, HR and marketing. At EY, I compared the finances of 5 electric vehicle companies for a client report. I&rsquo;m looking for roles in finance, strategy, business analysis and founder&rsquo;s office, and I&rsquo;m currently studying Strategic Business Management at Masters&rsquo; Union.</p>
+        <div class="btns">
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn alt" href="https://www.linkedin.com/in/akuljalota" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="panel chart">
+        <div class="ch"><h3>Track record</h3><span class="lab num">Aug 2023 – today</span></div>
+        <div class="gantt" id="gantt"></div>
+        <div class="axis" id="axis"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b><em>5</em></b><span>Indian EV makers benchmarked at EY, incl. Ola Electric and Ather Energy</span></div>
+      <div class="kpi"><b>FY20<em>–</em>25</b><span>financials rebuilt from annual reports: growth, margins, working capital, debt</span></div>
+      <div class="kpi"><b><em>602</em></b><span>people surveyed across my two research studies (102 + 500)</span></div>
+      <div class="kpi"><b><em>20+</em></b><span>new nurses inducted and onboarded at Max Healthcare</span></div>
+      <div class="kpi"><b><em>50</em></b><span>doctors&rsquo; files checked for licences and documents</span></div>
+    </div>
+  </section>
+
+  <section id="positions">
+    <div class="shead"><h2>Positions</h2><span class="lab">Three internships across finance, marketing and HR</span></div>
+    <div class="book" id="book"></div>
+  </section>
+
+  <section id="research">
+    <div class="shead"><h2>Research desk</h2><span class="lab">Primary research: surveys I designed, ran and analysed</span></div>
+    <div class="research">
+      <article class="panel rp">
+        <p class="lab">Project · Markets</p>
+        <h3>Impact of investor sentiment on stock market volatility</h3>
+        <div class="rmeta"><span>n = 102 investors</span><span>21-question survey</span><span>Delhi</span></div>
+        <p class="lab" style="margin-bottom:8px">Rated as a cause of market swings (1–5)</p>
+        <div class="scale" id="scale"></div>
+        <div class="sax"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>
+        <div class="duo" style="margin-top:18px">
+          <div class="stat"><b>41%</b><span>felt they needed professional advice</span></div>
+          <div class="stat"><b>28%</b><span>skip stockbroker tips, more than the share who follow them</span></div>
+        </div>
+        <p class="insight">No single driver dominates: crowd behaviour, news, media and expert tips each rated about 3.2 out of 5. And investors say they want advice, yet more of them ignore brokers&rsquo; tips than act on them.</p>
+      </article>
+      <article class="panel rp">
+        <p class="lab">Research paper · BBA · <span class="num">Jan–Mar &rsquo;25</span></p>
+        <h3>Social media addiction among 18–35 year-olds</h3>
+        <div class="rmeta"><span>n = 500 users</span><span>20 interviews</span><span>Established addiction &amp; personality scales</span></div>
+        <p class="lab" style="margin-bottom:8px">About 23 in every 100 showed addictive use</p>
+        <div class="waf" id="waf" role="img" aria-label="23 of 100 squares filled"></div>
+        <div class="duo" style="margin-top:14px">
+          <div class="stat"><b>~23%</b><span>showed addictive use</span></div>
+          <div class="stat"><b>3.2 h</b><span>daily use among them</span></div>
+        </div>
+        <p class="insight">I paired the survey with 20 follow-up interviews and recommended interventions in education and counselling.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="shead"><h2>Education</h2><span class="lab">Degrees, certifications and extracurriculars</span></div>
+    <div class="edu">
+      <div class="panel"><p class="lab num">Aug &rsquo;23 – present · Delhi</p><h3>Vivekananda Institute of Professional Studies, GGSIPU</h3><p class="soft">Bachelor of Business Administration (BBA)</p></div>
+      <div class="panel"><p class="lab num">Jul &rsquo;26 – present · Gurgaon</p><h3>Masters&rsquo; Union</h3><p class="soft">Mastercamp in Strategic Business Management</p></div>
+      <div class="panel"><p class="lab num">Oct &rsquo;26 · Anthropic (Claude Academy)</p><h3>Certifications</h3><ul class="chips"><li>Claude 101</li><li>AI Fluency: Framework and Foundations</li><li>AI Fluency for Students</li></ul></div>
+    </div>
+    <h3 style="margin:28px 0 14px">Extracurriculars</h3>
+    <div class="edu">
+      <div class="panel"><span class="big">State level</span><h3>Table tennis &amp; football</h3><p class="soft">I played both at state level.</p></div>
+      <div class="panel"><span class="big">Captain</span><h3>Athletics</h3><p class="soft">I captained the college athletics team throughout my time there.</p></div>
+      <div class="panel"><span class="big">NSS</span><h3>Community service</h3><p class="soft">With my college NSS unit, I served free meals to children from low-income families and taught students at the NGO&rsquo;s school.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="shead"><h2>Skills</h2><span class="lab">What I bring to the desk</span></div>
+    <div class="skills" id="skillgrid"></div>
+  </section>
+
+  <section id="afterhours">
+    <div class="shead"><h2>After hours</h2><span class="lab">When the market&rsquo;s closed</span></div>
+    <div class="bento">
+      <div class="tile media t-ride">
+        <video class="auto" src="ride.mp4" poster="ride.jpg" muted loop playsinline preload="metadata" aria-label="Horse ride through snow-dusted mountains"></video>
+        <div class="vctl"><button type="button" class="vbtn pp">Pause</button></div>
+        <div class="cap"><h3>Riding &amp; travel</h3><p>On horseback, high in the mountains.</p></div>
+      </div>
+      <div class="tile media t-gym">
+        <img src="gym.jpg" alt="Akul at the gym" loading="lazy">
+        <div class="cap"><h3>Gym</h3><p>Training is part of the routine.</p></div>
+      </div>
+      <div class="tile media t-ride">
+        <img src="reading.jpg" alt="Akul reading at his desk" loading="lazy" style="object-position:60% 50%">
+        <div class="cap"><h3>Reading</h3><p>Me reading at my desk. On my shelf: <i>Thinking, Fast and Slow</i>, <i>Sapiens</i>, <i>12 Rules for Life</i>.</p></div>
+      </div>
+      <div class="tile media t-ride">
+        <img src="gaming.jpg" alt="Akul playing GTA 6" loading="lazy" style="object-position:40% 50%">
+        <div class="cap"><h3>Video games</h3><p>Me playing GTA 6.</p></div>
+      </div>
+      <div class="tile media t-wide">
+        <video class="auto" src="guitar.mp4" poster="guitar.jpg" muted loop playsinline preload="metadata" aria-label="Akul playing acoustic guitar"></video>
+        <div class="vctl"><button type="button" class="vbtn snd" aria-pressed="false">Sound on</button><button type="button" class="vbtn pp">Pause</button></div>
+        <div class="cap"><h3>Guitar</h3><p>Me playing acoustic guitar.</p></div>
+      </div>
+      <div class="tile media t-wide">
+        <video class="auto" src="football.mp4" poster="football.jpg" muted loop playsinline preload="metadata" aria-label="Football match under floodlights"></video>
+        <div class="vctl"><button type="button" class="vbtn pp">Pause</button></div>
+        <div class="cap"><h3>Football</h3><p>Me playing football under the floodlights.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:0">
+    <div class="ticket">
+      <div>
+        <h2>Open a position</h2>
+        <p class="soft" style="margin-top:10px">Hiring for finance, strategy, business analysis or a founder&rsquo;s office role? Send me a ticket and I&rsquo;ll get back to you.</p>
+        <div class="cd">
+          <div><span class="lab">Email</span><a href="mailto:akul.jalota_sbmc4@mastercamp.org">akul.jalota_sbmc4@mastercamp.org</a></div>
+          <div><span class="lab">Phone</span><a class="num" href="tel:+919910906782">+91 99109 06782</a></div>
+          <div><span class="lab">LinkedIn</span><a href="https://www.linkedin.com/in/akuljalota" target="_blank" rel="noopener">linkedin.com/in/akuljalota</a></div>
+        </div>
+      </div>
+      <form class="panel" id="form" novalidate>
+        <div class="fhead"><strong>Trade ticket</strong><span class="lab num" id="tno"></span></div>
+        <div class="r2">
+          <div><label for="fname">Your name</label><input id="fname" autocomplete="name"></div>
+          <div><label for="ffirm">Firm</label><input id="ffirm" autocomplete="organization"></div>
+        </div>
+        <div><span class="lab" style="display:block;margin-bottom:8px;font-weight:600;color:var(--ink)">Order type</span>
+          <div class="seg" id="seg"></div>
+        </div>
+        <div><label for="fmsg">Message</label><textarea id="fmsg" placeholder="Hi Akul,"></textarea></div>
+        <div class="btns" style="margin-top:0">
+          <button type="submit" class="btn">Send ticket by email</button>
+          <button type="button" class="btn alt" id="copy">Copy ticket</button>
+        </div>
+        <p class="note" id="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Akul Jalota · © <span id="yr">2026</span></span><a href="#overview">Back to top</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const C={fin:"var(--up)",mkt:"var(--mkt)",hr:"var(--hr)",edu:"var(--soft)"};
+
+/* track record: months since Aug 2023 */
+const M=(y,m)=>(y-2023)*12+(m-8);
+const now=new Date();const END=Math.max(M(2026,11),M(now.getFullYear(),now.getMonth()+1))+1;
+const rows=[
+ {l:"BBA, VIPS",s:"Aug ’23 – now",a:M(2023,8),b:END,c:C.edu,live:1},
+ {l:"Kochiva",s:"Social media · May–Jul ’25",a:M(2025,5),b:M(2025,7)+1,c:C.mkt},
+ {l:"EY",s:"Due diligence · Jul–Sep ’25",a:M(2025,7),b:M(2025,9)+1,c:C.fin},
+ {l:"Max Healthcare",s:"HR · Dec ’25–Jan ’26",a:M(2025,12),b:M(2026,1)+1,c:C.hr},
+ {l:"Masters’ Union",s:"Mastercamp · Jul ’26 – now",a:M(2026,7),b:END,c:C.edu,live:1},
+ {l:"Anthropic certs",s:"Oct ’26",pt:M(2026,10)+.5,c:C.fin}];
+const pct=v=>(v/END*100).toFixed(2)+"%";
+document.documentElement.style.setProperty("--months",END);
+$("gantt").innerHTML=rows.map(r=>`<div class="gr"><div class="gl">${esc(r.l)}<small>${esc(r.s)}</small></div><div class="track" style="background-size:auto">${r.pt!=null?`<span class="dot" style="left:${pct(r.pt)};--c:${r.c}"></span>`:`<span class="bar${r.live?" live":""}" style="left:${pct(r.a)};width:${pct(r.b-r.a)};--c:${r.c}"></span>`}</div></div>`).join("");
+$("axis").innerHTML=[[2024,1],[2025,1],[2026,1]].map(([y,m])=>`<span style="left:${pct(M(y,m))}">${y}</span>`).join("");
+$("legend").innerHTML=[["Finance",C.fin],["Marketing",C.mkt],["HR",C.hr],["Education",C.edu]].map(([t,c])=>`<span><i style="--c:${c}"></i>${t}</span>`).join("");
+
+/* positions */
+const pos=[
+ {co:"EY",ab:"EY",role:"Financial Due Diligence Intern (M&A)",tag:"Finance · M&A",c:C.fin,when:"Jul ’25 – Sep ’25",where:"Delhi",
+  out:"The Excel peer comparison and source data the deal team used in its due diligence report.",
+  b:["Compared the company under review with 5 Indian electric vehicle makers, including Ola Electric and Ather Energy.","Rebuilt FY20 to FY25 financials from annual reports to measure growth, margins, working capital and debt.","Built the Excel comparison and prepared the source data that the deal team used in its due diligence report.","Proofread draft due diligence reports before they reached the client, checking figures against the text."]},
+ {co:"Kochiva",ab:"KO",role:"Social Media Intern",tag:"Marketing analytics",c:C.mkt,when:"May ’25 – Jul ’25",where:"Delhi",
+  out:"Showed which ad designs brought in the most traffic, and so where the ad budget worked best.",
+  b:["Tracked likes, comments and shares on Instagram posts to measure how each post performed.","Compared reach across post formats to find which types of content were seen by the most people.","Reviewed paid ad campaign results, looking at the clicks and traffic from each ad design.","Found which ad designs brought in the most traffic, showing where the ad budget worked best."]},
+ {co:"Max Healthcare",ab:"MX",role:"Human Resources Intern",tag:"HR · Healthcare",c:C.hr,when:"Dec ’25 – Jan ’26",where:"Delhi",
+  out:"20+ nurses inducted and onboarded; 50 doctors’ files verified.",
+  b:["Ran induction and joining formalities for 20+ newly hired nurses in their first days at the hospital.","Managed onboarding paperwork for each new nurse, keeping their joining records complete.","Checked 50 doctors’ files to confirm their licences and required documents were up to date.","Answered new joiners’ questions during onboarding and helped them settle into their roles."]}];
+$("book").innerHTML=pos.map(p=>`<article class="pos" style="--c:${p.c}"><div><div class="ptop"><span class="mono">${p.ab}</span><div><h3>${esc(p.co)}</h3><div class="soft" style="font-size:14px">${esc(p.role)}</div></div></div><span class="tag">${esc(p.tag)}</span><div class="pmeta">${esc(p.when)} · ${esc(p.where)}</div><div class="out"><b>Key output</b>${esc(p.out)}</div></div><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+
+/* research charts */
+$("scale").innerHTML=["Crowd behaviour","News","Media","Expert tips"].map(t=>`<div class="srow"><span>${t}</span><span class="sbar"><i style="width:${((3.2-1)/4*100).toFixed(1)}%"></i></span><span class="num">~3.2</span></div>`).join("");
+$("waf").innerHTML=Array.from({length:100},(_,i)=>`<i${i<23?' class="on"':""}></i>`).join("");
+
+/* skills */
+const sk=[["Technical skills",["Financial Analysis","Financial Due Diligence","Peer Benchmarking","Financial Modelling","Valuation","Variance Analysis"],3],
+ ["Core skills",["Industry Research","Primary Research","Data Analysis","Structured Problem Solving","Report Writing"],2],
+ ["Tools",["Advanced Excel","MS PowerPoint","Power BI","MS Word","Canva","SQL (basic)","R (basic)"],1]];
+$("skillgrid").innerHTML=sk.map(([t,l,k])=>`<div class="panel"><h3>${t}</h3><ul class="chips">${l.map((x,i)=>`<li${i<k?' class="k"':""}>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+/* tape */
+const tp=["Akul Jalota <b>▲</b> Open to roles in finance, strategy &amp; founder’s office","EY · FDD intern · Jul–Sep ’25","EV peer set <b>5</b> cos · FY20–FY25","Survey n=<b>102</b> investors","Survey n=<b>500</b> users · 23% addictive use","Max Healthcare · <b>20+</b> nurses onboarded","Masters’ Union · Strategic Business Management","Anthropic AI Fluency · Oct ’26"].map(t=>`<span>${t}</span>`).join("");
+$("tape").innerHTML=tp+tp;
+
+/* order types */
+$("seg").innerHTML=["Internship","Full-time","Founder’s office","Just saying hi"].map((t,i)=>`<label><input type="radio" name="otype" value="${esc(t)}"${i===0?" checked":""}>${esc(t)}</label>`).join("");
+try{$("yr").textContent=now.getFullYear();$("tno").textContent="No. "+String(now.getTime()).slice(-6)}catch(e){}
+
+/* nav + jump */
+const links=[...document.querySelectorAll("nav a")];const navbox=document.querySelector("nav");
+const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let lock=0;
+const setOn=id=>{const a=map.get(id);if(!a||a.classList.contains("on"))return;links.forEach(l=>l.classList.remove("on"));a.classList.add("on");const l=a.offsetLeft,r=l+a.offsetWidth;if(l<navbox.scrollLeft||r>navbox.scrollLeft+navbox.clientWidth)navbox.scrollTo({left:Math.max(0,l-16),behavior:reduce?"auto":"smooth"})};
+const io=new IntersectionObserver(es=>{if(Date.now()<lock)return;es.forEach(e=>{if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:"-40% 0px -55% 0px"});
+map.forEach((a,id)=>{const el=$(id);if(el)io.observe(el)});
+const go=id=>{const el=$(id);if(!el)return;const off=document.querySelector("header.top").offsetHeight+10;lock=Date.now()+900;setOn(id);window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-off),behavior:reduce?"auto":"smooth"});try{history.replaceState(null,"","#"+id)}catch(_){}};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if($(id)){e.preventDefault();go(id)}});
+const kw={"overview":"overview","ey":"positions","due diligence":"positions","kochiva":"positions","max healthcare":"positions","positions":"positions","research":"research","investor sentiment":"research","social media study":"research","education":"education","masters' union":"education","certifications":"education","skills":"skills","excel":"skills","after hours":"afterhours","hobbies":"afterhours","extracurriculars":"education","sports":"education","contact":"contact"};
+$("jumps").innerHTML=Object.keys(kw).map(k=>`<option value="${esc(k)}">`).join("");
+const jump=()=>{const v=$("jump").value.trim().toLowerCase();const k=Object.keys(kw).find(x=>x===v)||Object.keys(kw).find(x=>x.startsWith(v)||x.includes(v));if(v&&k){go(kw[k]);$("jump").value="";$("jump").blur()}};
+$("jump").addEventListener("change",jump);$("jump").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();jump()}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();$("jump").focus()}});
+
+/* videos: play in view, pause out of view */
+document.querySelectorAll(".tile.media").forEach(t=>{const v=t.querySelector("video.auto");if(!v)return;const pp=t.querySelector(".pp"),snd=t.querySelector(".snd");let userPaused=reduce;
+ const sync=()=>{pp.textContent=v.paused?"Play":"Pause"};
+ new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!userPaused){v.play().then(sync).catch(sync)}else{v.pause();sync()}})},{threshold:.35}).observe(v);
+ pp.addEventListener("click",()=>{if(v.paused){userPaused=false;v.play().then(sync).catch(sync)}else{userPaused=true;v.pause();sync()}});
+ if(snd)snd.addEventListener("click",()=>{v.muted=!v.muted;snd.textContent=v.muted?"Sound on":"Sound off";snd.setAttribute("aria-pressed",String(!v.muted));if(!v.muted&&v.paused){userPaused=false;v.play().then(sync).catch(sync)}});
+ sync()});
+
+/* ticket */
+const EMAIL="akul.jalota_sbmc4@mastercamp.org",note=$("note");
+const build=()=>{const n=$("fname").value.trim(),f=$("ffirm").value.trim(),m=$("fmsg").value.trim(),t=(document.querySelector('input[name=otype]:checked')||{}).value||"";return{n,m,subj:`${t}: message from ${n||"a visitor"}${f?" ("+f+")":""}`,body:`${m}\n\n— ${n}${f?", "+f:""}`}};
+$("form").addEventListener("submit",e=>{e.preventDefault();const c=build();if(!c.n||!c.m){note.textContent="Add your name and a message first.";return}
+ const a=document.createElement("a");a.href=`mailto:${EMAIL}?subject=${encodeURIComponent(c.subj)}&body=${encodeURIComponent(c.body)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+ note.textContent=`Your email app should open with the ticket ready. If it doesn't, use Copy and send it to ${EMAIL}.`});
+$("copy").addEventListener("click",async()=>{const c=build();try{await navigator.clipboard.writeText(`To: ${EMAIL}\nSubject: ${c.subj}\n\n${c.body}`);note.textContent="Copied. Paste it into an email to "+EMAIL+"."}catch(_){note.textContent="Copy isn't available here. Email "+EMAIL+" directly."}});
+}
+</script>
+</body>
+</html>
